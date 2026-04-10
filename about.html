@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About — InTurnShip</title>
+    <meta name="description" content="About InTurnShip — a student placement and internship matching portal built for BCSE203E Web Programming.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ── About-page specific styles ── */
+        .about-hero {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 40px 80px;
+        }
+
+        .about-container {
+            max-width: 860px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 48px;
+        }
+
+        /* Page heading */
+        .about-heading {
+            text-align: center;
+            animation: fadeUp 0.7s 0.1s ease both;
+        }
+        .about-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--accent-3);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .about-eyebrow .dot { width: 7px; height: 7px; background: var(--accent-3); border-radius: 50%; animation: pulse 2s ease infinite; }
+        .about-heading h1 {
+            font-family: var(--font-display);
+            font-size: clamp(36px, 6vw, 64px);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+        .about-heading h1 span {
+            background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .about-heading p {
+            margin-top: 14px;
+            color: var(--text-2);
+            font-size: 16px;
+            max-width: 500px;
+            margin-inline: auto;
+        }
+
+        /* Profile card */
+        .profile-glass {
+            width: 100%;
+            background: rgba(13,19,32,0.85);
+            border: 1px solid var(--border-bright);
+            border-radius: 28px;
+            padding: 48px 52px;
+            display: flex;
+            align-items: center;
+            gap: 48px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(24px);
+            animation: fadeUp 0.7s 0.25s ease both;
+            box-shadow: 0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(108,99,255,0.08);
+        }
+        .profile-glass::before {
+            content: '';
+            position: absolute;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(108,99,255,0.15) 0%, transparent 70%);
+            top: -120px; right: -80px;
+            pointer-events: none;
+        }
+        .profile-glass::after {
+            content: '';
+            position: absolute;
+            width: 250px; height: 250px;
+            background: radial-gradient(circle, rgba(67,232,216,0.08) 0%, transparent 70%);
+            bottom: -80px; left: 60px;
+            pointer-events: none;
+        }
+
+        /* Photo */
+        .profile-photo-wrap {
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+        }
+        .profile-photo-ring {
+            width: 160px; height: 160px;
+            border-radius: 50%;
+            padding: 3px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3));
+            box-shadow: 0 0 40px rgba(108,99,255,0.4);
+        }
+        .profile-photo-ring img {
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            border: 3px solid var(--bg-2);
+        }
+        .profile-badge {
+            position: absolute;
+            bottom: 4px; right: 4px;
+            background: var(--accent-3);
+            color: var(--bg);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 20px;
+            letter-spacing: 0.04em;
+        }
+
+        /* Profile info */
+        .profile-info {
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+        .profile-info .reg-label {
+            font-size: 11px;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+            font-family: 'Courier New', monospace;
+            margin-bottom: 6px;
+        }
+        .profile-info h2 {
+            font-family: var(--font-display);
+            font-size: 32px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 6px;
+        }
+        .profile-info .degree-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(108,99,255,0.12);
+            border: 1px solid rgba(108,99,255,0.25);
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+        .profile-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 20px 0;
+        }
+        .profile-meta {
+            display: flex;
+            gap: 28px;
+        }
+        .meta-item { display: flex; flex-direction: column; gap: 3px; }
+        .meta-label { font-size: 10px; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.08em; }
+        .meta-val { font-family: var(--font-display); font-weight: 700; font-size: 15px; color: var(--text); }
+
+        /* Project summary card */
+        .summary-card {
+            width: 100%;
+            background: rgba(13,19,32,0.7);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px 48px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeUp 0.7s 0.4s ease both;
+        }
+        .summary-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-3));
+        }
+        .summary-card h3 {
+            font-family: var(--font-display);
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--accent-3);
+            margin-bottom: 16px;
+        }
+        .summary-card p {
+            color: var(--text-2);
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 680px;
+        }
+        .summary-card p strong { color: var(--text); font-weight: 600; }
+
+        /* Tech stack pills */
+        .tech-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+        .tech-pill {
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid;
+        }
+        .tech-pill.html  { background: rgba(228,79,39,0.1);  border-color: rgba(228,79,39,0.3);  color: #e44f27; }
+        .tech-pill.css   { background: rgba(38,77,228,0.1);  border-color: rgba(38,77,228,0.3);  color: #5b8ef0; }
+        .tech-pill.js    { background: rgba(240,214,40,0.1); border-color: rgba(240,214,40,0.3); color: #f0d628; }
+        .tech-pill.va    { background: rgba(108,99,255,0.1); border-color: rgba(108,99,255,0.3); color: var(--accent); }
+
+        /* Responsive */
+        @media (max-width: 700px) {
+            .profile-glass { flex-direction: column; align-items: center; text-align: center; padding: 36px 28px; gap: 28px; }
+            .profile-meta { justify-content: center; }
+            .summary-card { padding: 28px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Ambient BG -->
+<div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+</div>
+
+<!-- Navbar -->
+<header class="navbar">
+    <div class="logo">
+        <span class="logo-mark">IT</span>
+        <span class="logo-text">InTurnShip</span>
+    </div>
+    <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html#wizard" class="nav-link">Find Match</a>
+        <a href="about.html" class="nav-link active">About</a>
+    </nav>
+    <div class="nav-tag">24BCE0341</div>
+</header>
+
+<!-- Main Content -->
+<main class="about-hero">
+    <div class="about-container">
+
+        <!-- Page title -->
+        <div class="about-heading">
+            <div class="about-eyebrow"><span class="dot"></span> Web Programming Project · BCSE203E</div>
+            <h1>Meet the <span>Developer</span></h1>
+            <p>The mind behind InTurnShip — built for students, by a student.</p>
+        </div>
+
+        <!-- Profile Card -->
+        <div class="profile-glass">
+            <div class="profile-photo-wrap">
+                <div class="profile-photo-ring">
+                    <img src="viju.jpeg" alt="C Vishwajeet Kumar">
+                </div>
+                <span class="profile-badge">Developer</span>
+            </div>
+            <div class="profile-info">
+                <div class="reg-label">24BCE0341</div>
+                <h2>C Vishwajeet Kumar</h2>
+                <div class="degree-tag">⚡ B.Tech — Computer Science &amp; Engineering</div>
+                <div class="profile-divider"></div>
+                <div class="profile-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Course</span>
+                        <span class="meta-val">BCSE203E</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Semester</span>
+                        <span class="meta-val">4th Sem</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Year</span>
+                        <span class="meta-val">2025–26</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project Summary -->
+        <div class="summary-card">
+            <h3>🚀 About the Project</h3>
+            <p>
+                <strong>InTurnShip</strong> is a smart placement &amp; internship matching portal that lets students enter their <strong>academic profile, skills, and job preferences</strong> to instantly discover which companies they are eligible for — ranked by compatibility score. It eliminates guesswork by running structured eligibility checks against a curated database of 15 real companies and presenting results with a clear match percentage, skill gap analysis, and direct apply links.
+            </p>
+            <div class="tech-row">
+                <span class="tech-pill html">HTML5</span>
+                <span class="tech-pill css">CSS3</span>
+                <span class="tech-pill js">JavaScript ES6</span>
+                <span class="tech-pill va">Vanilla · No Frameworks</span>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-logo">InTurnShip</div>
+        <p>© 2026 InTurnShip · Web Programming Project BCSE203E Winter Semester 2025-26</p>
+    </div>
+</footer>
+
+</body>
+</html>

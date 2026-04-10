@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InTurnShip — Find Your Future</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Ambient background -->
+<div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+</div>
+
+<header class="navbar">
+    <div class="logo">
+        <span class="logo-mark">IT</span>
+        <span class="logo-text">InTurnShip</span>
+    </div>
+    <nav class="nav-links">
+        <a href="#" class="nav-link active">Home</a>
+        <a href="#wizard" class="nav-link">Find Match</a>
+        <a href="about.html" class="nav-link">About</a>
+    </nav>
+    <div class="nav-tag">24BCE0341</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-eyebrow">
+            <span class="dot"></span> Placement & Internship Matcher
+        </div>
+        <h1 class="hero-title">
+            Discover your<br>
+            <span class="gradient-text" id="typewriterTarget">Perfect Fit.</span>
+        </h1>
+        <p class="hero-sub">Fill in your academic profile and get matched with internships and placements you're actually eligible for — ranked by compatibility.</p>
+        <div class="hero-actions">
+            <a href="#wizard" class="btn-primary" id="startBtn">Get Started <span class="btn-arrow">→</span></a>
+            <div class="hero-stat"><span class="stat-num">50+</span> Companies Listed</div>
+        </div>
+    </div>
+
+    <!-- floating cards -->
+    <div class="hero-cards">
+        <div class="float-card card-a">
+            <div class="fc-logo">G</div>
+            <div>
+                <div class="fc-name">Google</div>
+                <div class="fc-role">SWE Intern</div>
+            </div>
+            <div class="fc-match">94%</div>
+        </div>
+        <div class="float-card card-b">
+            <div class="fc-logo" style="background:#fc4f4f">A</div>
+            <div>
+                <div class="fc-name">Amazon</div>
+                <div class="fc-role">SDE-1</div>
+            </div>
+            <div class="fc-match">88%</div>
+        </div>
+        <div class="float-card card-c">
+            <div class="fc-logo" style="background:#0077b5">M</div>
+            <div>
+                <div class="fc-name">Microsoft</div>
+                <div class="fc-role">Data Analyst</div>
+            </div>
+            <div class="fc-match">76%</div>
+        </div>
+    </div>
+</section>
+
+<!-- MULTI-STEP WIZARD -->
+<section id="wizard" class="wizard-section">
+    <div class="wizard-header">
+        <h2>Build Your Profile</h2>
+        <p>Answer a few questions and we'll find your best matches</p>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="progress-wrap">
+        <div class="progress-steps">
+            <div class="step-dot active" data-step="1"><span>1</span><label>Academics</label></div>
+            <div class="step-line"></div>
+            <div class="step-dot" data-step="2"><span>2</span><label>Preferences</label></div>
+            <div class="step-line"></div>
+            <div class="step-dot" data-step="3"><span>3</span><label>Skills</label></div>
+        </div>
+        <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+    </div>
+
+    <form id="matchForm" novalidate>
+        <!-- STEP 1: Academics -->
+        <div class="form-step active" id="step-1">
+            <div class="step-grid">
+                <div class="field-group">
+                    <label class="field-label">CGPA <span class="req">*</span></label>
+                    <div class="input-wrap">
+                        <input type="number" id="cgpa" name="cgpa" step="0.01" min="0" max="10" placeholder="e.g. 8.5" required>
+                        <span class="input-unit">/ 10</span>
+                    </div>
+                    <div class="cgpa-bar"><div class="cgpa-fill" id="cgpaFill"></div></div>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">Active Backlogs</label>
+                    <div class="counter-wrap">
+                        <button type="button" class="counter-btn" id="backlogMinus">−</button>
+                        <span id="backlogVal">0</span>
+                        <input type="hidden" id="backlogs" name="backlogs" value="0">
+                        <button type="button" class="counter-btn" id="backlogPlus">+</button>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">Degree Level</label>
+                    <div class="toggle-group">
+                        <input type="radio" id="deg-btech" name="degree" value="B.Tech" checked>
+                        <label for="deg-btech" class="toggle-opt">B.Tech</label>
+                        <input type="radio" id="deg-mtech" name="degree" value="M.Tech">
+                        <label for="deg-mtech" class="toggle-opt">M.Tech</label>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">Minimum Stipend / Salary (₹) <span class="req">*</span></label>
+                    <div class="input-wrap">
+                        <span class="input-prefix">₹</span>
+                        <input type="number" id="income" name="income" min="0" placeholder="e.g. 25000" required>
+                        <span class="input-unit">/ mo</span>
+                    </div>
+                </div>
+            </div>
+            <div class="step-nav">
+                <div></div>
+                <button type="button" class="btn-primary next-btn" data-next="2">Next <span>→</span></button>
+            </div>
+        </div>
+
+        <!-- STEP 2: Preferences -->
+        <div class="form-step" id="step-2">
+            <div class="step-grid">
+                <div class="field-group">
+                    <label class="field-label">City Preference</label>
+                    <div class="custom-select-wrap">
+                        <select id="city" name="city" class="custom-select">
+                            <option value="Any">Any City</option>
+                            <option value="Bangalore">Bangalore</option>
+                            <option value="Hyderabad">Hyderabad</option>
+                            <option value="Pune">Pune</option>
+                            <option value="Mumbai">Mumbai</option>
+                            <option value="Delhi">Delhi NCR</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">Role Preference</label>
+                    <div class="custom-select-wrap">
+                        <select id="role" name="role" class="custom-select">
+                            <option value="Any">Any Role</option>
+                            <option value="Software Engineer">Software Engineer</option>
+                            <option value="Data Analyst">Data Analyst</option>
+                            <option value="Web Developer">Web Developer</option>
+                            <option value="Cloud Architect">Cloud Architect</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">Employment Type</label>
+                    <div class="custom-select-wrap">
+                        <select id="jobtype" name="jobtype" class="custom-select">
+                            <option value="Both">Internship & Full-Time</option>
+                            <option value="Internship">Internship Only</option>
+                            <option value="Full-time">Full-time Only</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">Work Setting</label>
+                    <div class="chip-group" id="workSettingChips">
+                        <button type="button" class="chip active" data-val="Any">Any</button>
+                        <button type="button" class="chip" data-val="On-site">On-site</button>
+                        <button type="button" class="chip" data-val="Remote">Remote</button>
+                        <button type="button" class="chip" data-val="Hybrid">Hybrid</button>
+                    </div>
+                    <input type="hidden" id="worksetting" name="worksetting" value="Any">
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">Willing to Relocate?</label>
+                    <div class="toggle-group">
+                        <input type="radio" id="reloc-yes" name="relocation" value="true" checked>
+                        <label for="reloc-yes" class="toggle-opt">Yes</label>
+                        <input type="radio" id="reloc-no" name="relocation" value="false">
+                        <label for="reloc-no" class="toggle-opt">No</label>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">Night Shifts OK?</label>
+                    <div class="toggle-group">
+                        <input type="radio" id="night-yes" name="nightshift" value="true">
+                        <label for="night-yes" class="toggle-opt">Yes</label>
+                        <input type="radio" id="night-no" name="nightshift" value="false" checked>
+                        <label for="night-no" class="toggle-opt">No</label>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">Bond Agreement</label>
+                    <div class="custom-select-wrap">
+                        <select id="bond" name="bond" class="custom-select">
+                            <option value="None">Won't Sign</option>
+                            <option value="1 Year">Up to 1 Year</option>
+                            <option value="2 Years">Up to 2 Years</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">Min. Duration: <span id="durationLabel">6 months</span></label>
+                    <input type="range" id="minduration" name="minduration" min="1" max="24" value="6" class="slider">
+                </div>
+            </div>
+            <div class="step-nav">
+                <button type="button" class="btn-secondary prev-btn" data-prev="1">← Back</button>
+                <button type="button" class="btn-primary next-btn" data-next="3">Next <span>→</span></button>
+            </div>
+        </div>
+
+        <!-- STEP 3: Skills -->
+        <div class="form-step" id="step-3">
+            <div class="skills-section">
+                <label class="field-label">Your Top Skills <span class="hint">(pick all that apply)</span></label>
+                <div class="skill-chips" id="skillChips">
+                    <button type="button" class="skill-chip" data-skill="JavaScript">JavaScript</button>
+                    <button type="button" class="skill-chip" data-skill="Python">Python</button>
+                    <button type="button" class="skill-chip" data-skill="Java">Java</button>
+                    <button type="button" class="skill-chip" data-skill="DSA">DSA</button>
+                    <button type="button" class="skill-chip" data-skill="Web Development">Web Dev</button>
+                    <button type="button" class="skill-chip" data-skill="SQL">SQL</button>
+                    <button type="button" class="skill-chip" data-skill="C++">C++</button>
+                    <button type="button" class="skill-chip" data-skill="Machine Learning">ML</button>
+                    <button type="button" class="skill-chip" data-skill="React">React</button>
+                    <button type="button" class="skill-chip" data-skill="Cloud">Cloud / AWS</button>
+                </div>
+            </div>
+
+            <div class="company-section">
+                <label class="field-label">Company Type</label>
+                <div class="company-cards" id="companyCards">
+                    <div class="company-card selected" data-type="Startup">
+                        <div class="cc-icon">🚀</div>
+                        <div class="cc-name">Startup</div>
+                        <div class="cc-desc">Fast growth, high impact</div>
+                    </div>
+                    <div class="company-card selected" data-type="MNC">
+                        <div class="cc-icon">🏢</div>
+                        <div class="cc-name">MNC</div>
+                        <div class="cc-desc">Structured, global exposure</div>
+                    </div>
+                    <div class="company-card" data-type="Product">
+                        <div class="cc-icon">💡</div>
+                        <div class="cc-name">Product</div>
+                        <div class="cc-desc">Build real products</div>
+                    </div>
+                    <div class="company-card" data-type="Service">
+                        <div class="cc-icon">⚙️</div>
+                        <div class="cc-name">Service</div>
+                        <div class="cc-desc">Diverse client work</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-nav">
+                <button type="button" class="btn-secondary prev-btn" data-prev="2">← Back</button>
+                <button type="submit" class="btn-primary find-btn">
+                    <span class="btn-text">Find My Matches</span>
+                    <span class="btn-spinner hidden" id="btnSpinner">⟳</span>
+                </button>
+            </div>
+        </div>
+    </form>
+</section>
+
+<!-- PROFILE CARD + RESULTS -->
+<section id="resultsSection" class="results-section hidden">
+
+    <!-- Animated Profile Card -->
+    <div class="profile-card-wrap">
+        <div class="profile-card" id="profileCard">
+            <div class="pc-glow"></div>
+            <div class="pc-header">
+                <div class="pc-avatar" id="pcAvatar">S</div>
+                <div class="pc-info">
+                    <div class="pc-name">Your Profile</div>
+                    <div class="pc-degree" id="pcDegree">B.Tech</div>
+                </div>
+                <div class="pc-cgpa-ring">
+                    <canvas id="cgpaRingCanvas" width="70" height="70"></canvas>
+                    <div class="ring-label" id="ringLabel">8.5</div>
+                </div>
+            </div>
+            <div class="pc-stats">
+                <div class="pc-stat">
+                    <span class="ps-val" id="pcStipend">—</span>
+                    <span class="ps-label">Min. Stipend</span>
+                </div>
+                <div class="pc-stat">
+                    <span class="ps-val" id="pcCity">—</span>
+                    <span class="ps-label">City</span>
+                </div>
+                <div class="pc-stat">
+                    <span class="ps-val" id="pcSetting">—</span>
+                    <span class="ps-label">Setting</span>
+                </div>
+            </div>
+            <div class="pc-skills" id="pcSkills"></div>
+        </div>
+
+        <!-- Skill Gap Canvas Chart -->
+        <div class="skill-gap-wrap">
+            <h3 class="gap-title">Skill Gap Analysis</h3>
+            <p class="gap-sub">vs. top companies in your category</p>
+            <canvas id="skillGapCanvas" width="340" height="260"></canvas>
+        </div>
+    </div>
+
+    <!-- Match Results -->
+    <div class="matches-wrap">
+        <div class="matches-header">
+            <h2>Your Matches <span id="matchCount" class="match-count-badge">0</span></h2>
+            <div class="sort-wrap">
+                <label>Sort by</label>
+                <select id="sortSelect" class="mini-select">
+                    <option value="match">Match %</option>
+                    <option value="stipend">Stipend</option>
+                </select>
+            </div>
+        </div>
+        <div id="resultsContainer" class="results-grid"></div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-logo">InTurnShip</div>
+        <p>© 2026 InTurnShip · Web Programming Project BCSE203E Winter Semester 2025-26</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
